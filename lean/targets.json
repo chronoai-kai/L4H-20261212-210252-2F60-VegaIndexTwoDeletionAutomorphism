@@ -9,5 +9,35 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-210252-2F60-VegaIndexTwoDeletionAutomorphism",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "The permutation in equation $(2.1)$ is a graph automorphism of the full index-two Vega graph and sends $y$ to $r_0$.",
+          "title": "An automorphism of the index-two Vega graph",
+          "value": "The two one-vertex deletions are equivalent by the displayed map, which reduces the number of distinct low-index cases."
+        },
+        "zh": {
+          "statement": "式 $(2.1)$ 的置换是完整二阶 Vega 图的图自同构，并把 $y$ 映到 $r_0$。",
+          "title": "二阶 Vega 图的一个自同构",
+          "value": "使二阶 Vega 图的一个自同构成为可独立核验的 Lean 命题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "César Bispo",
+          "Walner Mendonça",
+          "Guilherme Oliveira Mota"
+        ],
+        "locator": "Section 2, page 2, equation 2.1",
+        "path": "README.md",
+        "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+        "revision": "8932874a3c8fd1226082287b14300dbf872c63a1",
+        "sha256": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326"
+      },
+      "state": "preparing",
+      "target_digest": "3274c93168d53afa3e9c5a997055366752fae98a84c209e21ac2cd260dc0f5c1"
+    }
+  }
 }

@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "is an automorphism",
+      "id": "source-claim",
+      "lean_fragment": "Function.Bijective VegaIndexTwoPermutation ∧\n  VegaIndexTwoPermutation .apexY = .red 0 ∧\n  ∀ u v : VegaVertex 2,\n    VegaAdj false false (VegaIndexTwoPermutation u) (VegaIndexTwoPermutation v) ↔\n      VegaAdj false false u v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8932874a3c8fd1226082287b14300dbf872c63a1",
+  "reading": {
+    "en": {
+      "contribution": "The two one-vertex deletions are equivalent by the displayed map, which reduces the number of distinct low-index cases.",
+      "credit": "César Bispo, Walner Mendonça and Guilherme Oliveira Mota, Sparse halves above one third, December 2026 preprint.",
+      "motivation": "The two one-vertex deletions are equivalent by the displayed map, which reduces the number of distinct low-index cases.",
+      "statement": "The permutation in equation $(2.1)$ is a graph automorphism of the full index-two Vega graph and sends $y$ to $r_0$.",
+      "title": "An automorphism of the index-two Vega graph"
+    },
+    "zh": {
+      "contribution": "形式化二阶 Vega 图的一个自同构的完整陈述。",
+      "credit": "来源为所列固定版本。",
+      "motivation": "核验二阶 Vega 图的一个自同构。",
+      "statement": "式 $(2.1)$ 的置换是完整二阶 Vega 图的图自同构，并把 $y$ 映到 $r_0$。",
+      "title": "二阶 Vega 图的一个自同构"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-210252-2F60-VegaIndexTwoDeletionAutomorphism",
+  "review_scope": {
+    "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+    "correspondence": {
+      "conclusion": "The permutation in equation $(2.1)$ is a graph automorphism of the full index-two Vega graph and sends $y$ to $r_0$.",
+      "correspondence": "Each cycle in the displayed permutation is encoded as a direct case of the map, with the green border vertex fixed.",
+      "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+      "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+      "reviewer": "site-review-iK_74TEbw1O4t3JR9ZpiBNEJM7pB9jdD0f39Okcp7zk",
+      "scope": "The two one-vertex deletions are equivalent by the displayed map, which reduces the number of distinct low-index cases.",
+      "source_statement": "Read the quoted clause in Section 2, page 2, equation 2.1 of the fixed edition."
+    },
+    "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+    "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+    "nonvacuity": "The full base has thirteen vertices. The permutation sends the second center to the first red vertex and fixes the sole green border vertex.",
+    "preparer": "site-publication-8932874a3c8fd1226082287b14300dbf872c63a1",
+    "reviewer": "site-review-iK_74TEbw1O4t3JR9ZpiBNEJM7pB9jdD0f39Okcp7zk",
+    "source_sha256": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326",
+    "target_digest": "3274c93168d53afa3e9c5a997055366752fae98a84c209e21ac2cd260dc0f5c1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "César Bispo",
+      "Walner Mendonça",
+      "Guilherme Oliveira Mota"
+    ],
+    "locator": "Section 2, page 2, equation 2.1",
+    "path": "README.md",
+    "prior_credit": "César Bispo Walner Mendonça Guilherme Oliveira Mota give the stated result or question.",
+    "revision": "8932874a3c8fd1226082287b14300dbf872c63a1",
+    "sha256": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326"
+  },
+  "source_digest": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326",
+  "sources": {
+    "README.md": {
+      "sha256": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive VegaColor where\n  | red | blue | green\n  deriving DecidableEq\n\ninductive VegaVertex (i : ℕ) where\n  | red : Fin i → VegaVertex i\n  | blue : Fin i → VegaVertex i\n  | green : Fin (i - 1) → VegaVertex i\n  | cycleX : VegaColor → VegaVertex i\n  | cycleY : VegaColor → VegaVertex i\n  | apexX | apexY\n  deriving DecidableEq\n\ndef VegaForward {i : ℕ} : VegaVertex i → VegaVertex i → Prop\n  | .red j, .blue k => j.val ≤ k.val\n  | .blue k, .green l => k.val ≤ l.val\n  | .green l, .red j => l.val < j.val\n  | .red _, .cycleX c | .red _, .cycleY c => c = .red\n  | .blue _, .cycleX c | .blue _, .cycleY c => c = .blue\n  | .green _, .cycleX c | .green _, .cycleY c => c = .green\n  | .cycleX c, .cycleY d => c ≠ d\n  | .apexX, .cycleX _ | .apexY, .cycleY _ | .apexX, .apexY => True\n  | _, _ => False\n\ndef VegaAllowed {i : ℕ} (deleteY deleteRedZero : Bool) : VegaVertex i → Prop\n  | .apexY => deleteY = false\n  | .red j => deleteRedZero = false ∨ j.val ≠ 0\n  | _ => True\n\ndef VegaAdj {i : ℕ} (deleteY deleteRedZero : Bool) (u v : VegaVertex i) : Prop :=\n  VegaAllowed deleteY deleteRedZero u ∧ VegaAllowed deleteY deleteRedZero v ∧\n    (VegaForward u v ∨ VegaForward v u)\n\ndef VegaIndexTwoPermutation : VegaVertex 2 → VegaVertex 2\n  | .apexX => .blue 1\n  | .blue j => if j.val = 0 then .cycleX .green else .apexY\n  | .apexY => .red 0\n  | .red j => if j.val = 0 then .apexX else .cycleY .green\n  | .cycleX .green => .red 1\n  | .cycleY .green => .blue 0\n  | .cycleX .red => .cycleX .blue\n  | .cycleX .blue => .cycleY .blue\n  | .cycleY .blue => .cycleY .red\n  | .cycleY .red => .cycleX .red\n  | .green j => .green j\n\ndef wishpool_target_prop : Prop :=\n  Function.Bijective VegaIndexTwoPermutation ∧\n  VegaIndexTwoPermutation .apexY = .red 0 ∧\n  ∀ u v : VegaVertex 2,\n    VegaAdj false false (VegaIndexTwoPermutation u) (VegaIndexTwoPermutation v) ↔\n      VegaAdj false false u v\n",
+    "state": "preparing",
+    "target_digest": "3274c93168d53afa3e9c5a997055366752fae98a84c209e21ac2cd260dc0f5c1"
+  },
+  "target_id": "proposition"
+}

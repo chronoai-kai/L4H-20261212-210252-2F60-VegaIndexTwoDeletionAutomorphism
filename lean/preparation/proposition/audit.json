@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The comparison includes both edges and nonedges, including pairs of equal vertices.",
+      "clause": "source-claim",
+      "conclusion": "Bijectivity and the adjacency biconditional are the automorphism condition. The image of y is explicit.",
+      "definitions": "The three four-cycles of the permutation agree with equation two point one. The map takes y to red zero.",
+      "dependencies": "The calculation uses only the vertex labels and adjacency rules in section two.",
+      "hypotheses": "The adjacency relation uses the base graph with both deletion flags set to false.",
+      "nonvacuity": "Enumeration of the thirteen vertices gives twenty-eight edges, all preserved by the printed permutation.",
+      "quantifiers": "The map acts on all thirteen vertices of the index-two base graph. Every ordered pair is checked.",
+      "scope_and_credit": "The target states the full-graph map that induces the first single-deletion isomorphism. The twelve-vertex map in section five is a separate claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8b11bf66c37e6aa31f04373c49bc1d583cf4fd64f30c6d36f8f18224c4c2fc41",
+  "repository": "lean4human/L4H-20261212-210252-2F60-VegaIndexTwoDeletionAutomorphism",
+  "reviewer_operation": "site-review-iK_74TEbw1O4t3JR9ZpiBNEJM7pB9jdD0f39Okcp7zk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed edition location, frozen manuscript and exact Lean target were independently compared. Both byte digests and the actual clause strings match. Bijectivity and the adjacency biconditional are the automorphism condition. The image of y is explicit. The target states the full-graph map that induces the first single-deletion isomorphism. The twelve-vertex map in section five is a separate claim. The source location is Section 2, page 2, equation 2.1. The adjacency relation uses the base graph with both deletion flags set to false.",
+  "source_digest": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326",
+  "target_id": "proposition"
+}

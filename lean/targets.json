@@ -24,6 +24,30 @@
           "value": "使二阶 Vega 图的一个自同构成为可独立核验的 Lean 命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The half size uses integer division, including odd orders and the smallest allowed base index.",
+        "correspondence": {
+          "conclusion": "The permutation in equation $(2.1)$ is a graph automorphism of the full index-two Vega graph and sends $y$ to $r_0$.",
+          "correspondence": "Each cycle in the displayed permutation is encoded as a direct case of the map, with the green border vertex fixed.",
+          "definitions": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+          "hypotheses": "The displayed assumptions are quantified before the claimed bound, incidence invariant or existence statement.",
+          "reviewer": "site-review-iK_74TEbw1O4t3JR9ZpiBNEJM7pB9jdD0f39Okcp7zk",
+          "scope": "The two one-vertex deletions are equivalent by the displayed map, which reduces the number of distinct low-index cases.",
+          "source_statement": "Read the quoted clause in Section 2, page 2, equation 2.1 of the fixed edition."
+        },
+        "dependencies": "Mathlib finite simple graphs, finsets, finite cardinality, and rational arithmetic.",
+        "domains": "A sparse half has half of all vertices rounded down and at most one fiftieth of the square of the graph order in induced edges. Graphs are finite, simple and undirected. A Vega graph has index at least two and may omit the indicated apex, the first red border vertex, both, or neither. In a blow-up every retained part is nonempty.",
+        "evidence": {
+          "audit_sha256": "f67d421c7381e86dd5aebdc371a97aeef0369d3fafc9a249f88c3a5937862545",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8b11bf66c37e6aa31f04373c49bc1d583cf4fd64f30c6d36f8f18224c4c2fc41"
+        },
+        "nonvacuity": "The full base has thirteen vertices. The permutation sends the second center to the first red vertex and fixes the sole green border vertex.",
+        "preparer": "site-publication-8932874a3c8fd1226082287b14300dbf872c63a1",
+        "reviewer": "site-review-iK_74TEbw1O4t3JR9ZpiBNEJM7pB9jdD0f39Okcp7zk",
+        "source_sha256": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326",
+        "target_digest": "3274c93168d53afa3e9c5a997055366752fae98a84c209e21ac2cd260dc0f5c1"
+      },
       "source": {
         "authors": [
           "César Bispo",
@@ -36,7 +60,7 @@
         "revision": "8932874a3c8fd1226082287b14300dbf872c63a1",
         "sha256": "ba60f971298005cbf8931cee25edacebcc1dde50a7d2aacf74d3ef1eb58e9326"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3274c93168d53afa3e9c5a997055366752fae98a84c209e21ac2cd260dc0f5c1"
     }
   }
